@@ -21,6 +21,7 @@ a { color: inherit; }
 .intro { width: 100%; background: var(--slate); color: #fff; padding: 26px max(20px, calc((100vw - 1040px) / 2)) 28px; display: grid; gap: 18px 40px; }
 h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
 .intro p { margin: 8px 0 0; font-size: 19px; color: #d5ddec; }
+.intro .stats { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 16px; } .stats b { color: #ffd23f; }
 a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .play { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 40px; border-radius: 12px; background: #ffd23f; color: #1b2333; font-weight: 700; font-size: 21px; text-decoration: none; } .play:hover { background: #ffdf70; }
 [hidden] { display: none !important; }
@@ -49,7 +50,7 @@ footer { background: var(--slate); color: #c3cde0; padding: 22px max(20px, calc(
 <body>
 <header class="hero">
   <div class="intro">
-    <div><h1>Blockademy</h1><p>Bau deine eigene Schule. Kostenlos, ohne Werbung, auch ohne Netz.</p></div>
+    <div><h1>Blockademy</h1><p>Bau deine eigene Schule. Kostenlos, ohne Werbung, auch ohne Netz.</p><p id="stats" class="stats" hidden></p></div>
     <a class="play" href="#holen">Jetzt spielen</a>
   </div>
 </header>
@@ -75,18 +76,18 @@ footer { background: var(--slate); color: #c3cde0; padding: 22px max(20px, calc(
       <div><p class="mine" hidden>Passt zu deinem Gerät</p><h3>Android</h3>
         <ol><li>„Download“ tippen, Datei öffnen</li><li>Android fragt nach „unbekannten Quellen“: einmal erlauben</li><li>„Installieren“ tippen</li></ol>
         <p>Die Frage kommt, weil das Spiel nicht aus dem Play Store stammt.</p></div>
-      <a class="get" href="download/Blockademy-Android.apk" download><b>Download</b><span>APK-Datei, 2,8 MB</span></a>
+      <a class="get" href="download/Blockademy-Android.apk" download data-count="apk"><b>Download</b><span>APK-Datei, 2,8 MB</span></a>
     </section>
     <section class="way" data-os="windows">
       <div><p class="mine" hidden>Passt zu deinem Gerät</p><h3>Windows 10 und 11</h3>
         <ol><li>„Download“ klicken, Datei öffnen</li><li>Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“</li></ol>
         <p>Die Warnung kann kommen, weil die Datei nicht signiert ist.</p></div>
-      <a class="get" href="download/Blockademy-Windows.exe" download><b>Download</b><span>EXE-Datei, 3,3 MB</span></a>
+      <a class="get" href="download/Blockademy-Windows.exe" download data-count="exe"><b>Download</b><span>EXE-Datei, 3,3 MB</span></a>
     </section>
     <section class="way" data-os="ios">
       <div><p class="mine" hidden>Passt zu deinem Gerät</p><h3>iPhone, iPad und Mac</h3><p>Hier gibt es keine Datei. Das Spiel öffnet sich als Webversion.</p>
         <ol><li>In Safari „Jetzt spielen“ tippen</li><li>Auf „Teilen“ tippen</li><li>„Zum Home-Bildschirm“ wählen, am Mac „Zum Dock hinzufügen“</li></ol></div>
-      <a class="get green" href="spiel/"><b>Jetzt spielen</b><span>Öffnet die Webversion</span></a>
+      <a class="get green" href="spiel/" data-count="web"><b>Jetzt spielen</b><span>Öffnet die Webversion</span></a>
     </section>
   </div>
   <section class="ask">
@@ -108,5 +109,6 @@ for (const own of document.querySelectorAll(`[data-os="${os}"]`)) {
   if (note) note.hidden = false;
 }
 </script>
+<script type="module" src="stats.js"></script>
 </body>
 </html>
