@@ -28,29 +28,32 @@ async function load() {
 
 /** Zählt einmal je Besuch und Gerät. Der Klick wartet nicht, keepalive bringt die Anfrage auch nach dem Seitenwechsel ans Ziel. */
 function count(platform) {
-  if (!online) return;
+  if (!online) return null;
   const seen = `gezaehlt-${platform}`;
   try {
-    if (sessionStorage.getItem(seen)) return;
+    if (sessionStorage.getItem(seen)) return null;
     sessionStorage.setItem(seen, '1');
   } catch {
     // Ohne Speicher zählt jeder Klick.
   }
-  fetch(`${config.url}/rest/v1/rpc/increment_download`, { method: 'POST', headers, body: JSON.stringify({ p_platform: platform }), keepalive: true }).catch(() => undefined);
+  return fetch(`${config.url}/rest/v1/rpc/increment_download`, { method: 'POST', headers, body: JSON.stringify({ p_platform: platform }), keepalive: true }).catch(() => undefined);
 }
 
-for (const link of document.querySelectorAll('[data-count]')) link.addEventListener('click', () => count(link.dataset.count));
-
-load().then((stats) => {
+async function show() {
+  const stats = await load();
   const box = document.getElementById('stats');
-  const numbers = PLATFORMS.map((p) => [p, Number(stats?.[p] ?? 0)]).filter(([, n]) => Number.isFinite(n) && n > 0);
-  const total = numbers.reduce((sum, [, n]) => sum + n, 0);
-  if (!box || total === 0) return;
-  const show = (n) => n.toLocaleString('de-DE');
+  if (!box || !stats) return;
+  const numbers = PLATFORMS.map((p) => [p, Number(stats[p] ?? 0)]).filter(([, n]) => Number.isFinite(n) && n > 0);
+  const text = (n) => n.toLocaleString('de-DE');
   const strong = document.createElement('b');
-  strong.textContent = `${show(total)}-mal geholt`;
+  strong.textContent = `${text(numbers.reduce((sum, [, n]) => sum + n, 0))}-mal geholt`;
   const parts = document.createElement('span');
-  parts.textContent = numbers.map(([p, n]) => `${NAMES[p]} ${show(n)}`).join(', ');
+  parts.textContent = numbers.map(([p, n]) => `${NAMES[p]} ${text(n)}`).join(', ');
   box.replaceChildren(strong, parts);
   box.hidden = false;
-}).catch(() => undefined);
+}
+
+const refresh = () => show().catch(() => undefined);
+// Nach dem Klick kommt die neue Zahl gleich mit. Fehler lassen die Zeile einfach, wie sie ist.
+for (const link of document.querySelectorAll('[data-count]')) link.addEventListener('click', () => void count(link.dataset.count)?.then(refresh));
+refresh();
