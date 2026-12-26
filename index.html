@@ -1,2 +1,63 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blockademy</title><meta http-equiv="refresh" content="0; url=spiel/"></head><body><a href="spiel/">Blockademy spielen</a></body></html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blockademy: Bau deine eigene Schule</title>
+<meta name="description" content="Schulsimulation für Handy, Tablet und PC. Kostenlos, ohne Werbung, auch ohne Netz.">
+<meta property="og:title" content="Blockademy: Bau deine eigene Schule">
+<meta property="og:description" content="Kostenlos, ohne Werbung, auch ohne Netz.">
+<meta property="og:image" content="https://rosinho1984.github.io/Blockademy/teilen.jpg">
+<link rel="icon" href="spiel/icon-192.png">
+<style>
+@font-face { font-family: Lexend; src: url(lexend.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --slate: #1b2333; --ink: #1f2a3d; --soft: #55627a; --blue: #2f6fc9; --green: #1f7a52; --paper: #fbfaf6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #8cbf5f; color: var(--ink); font: 400 17px/1.5 Lexend, system-ui, sans-serif; }
+a { color: inherit; }
+.hero { position: relative; min-height: 78svh; background: #8cbf5f url(schule.webp) 58% 40% / cover; display: flex; align-items: flex-end; }
+.intro { width: 100%; background: var(--slate); color: #fff; padding: 26px max(20px, calc((100vw - 1040px) / 2)) 28px; display: grid; gap: 18px 40px; }
+h1 { margin: 0; font-size: clamp(40px, 9vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.intro p { margin: 8px 0 0; font-size: 19px; color: #d5ddec; max-width: 34ch; }
+.play { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 30px; border-radius: 12px; background: #ffd23f; color: #1b2333; font-weight: 700; font-size: 20px; text-decoration: none; }
+.play:hover { background: #ffdf70; } a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+main { background: var(--paper); padding: 44px max(20px, calc((100vw - 1040px) / 2)) 56px; }
+h2 { margin: 0 0 18px; font-size: 28px; line-height: 1.2; }
+.ways { display: grid; border-top: 2px solid var(--ink); }
+.way { display: grid; gap: 12px 32px; padding: 24px 0; border-bottom: 1px solid #d9d6cb; }
+.way h3 { margin: 0; font-size: 21px; } .way p, .way ol { margin: 6px 0 0; color: var(--soft); max-width: 62ch; } .way ol { padding-left: 22px; }
+.get { justify-self: start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; } .get:hover { filter: brightness(1.1); } main a:focus-visible { outline-color: var(--ink); }
+.get.green { background: var(--green); }
+footer { background: var(--slate); color: #c3cde0; padding: 22px max(20px, calc((100vw - 1040px) / 2)) calc(26px + env(safe-area-inset-bottom)); font-size: 14px; }
+@media (min-width: 760px) { .intro { grid-template-columns: 1fr auto; align-items: center; } .way { grid-template-columns: 1fr auto; align-items: center; } .get { justify-self: end; min-width: 220px; justify-content: center; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="intro">
+    <div><h1>Blockademy</h1><p>Bau deine eigene Schule. Kostenlos, ohne Werbung, auch ohne Netz.</p></div>
+    <a class="play" href="spiel/">Jetzt spielen</a>
+  </div>
+</header>
+<main>
+  <h2>Auf dein Gerät holen</h2>
+  <div class="ways">
+    <section class="way">
+      <div><h3>iPhone und iPad</h3><p>Läuft als Web-App in Safari, ohne App Store.</p>
+        <ol><li>Web-App in Safari öffnen</li><li>Auf „Teilen“ tippen</li><li>„Zum Home-Bildschirm“ wählen</li></ol></div>
+      <a class="get green" href="spiel/">Web-App öffnen</a>
+    </section>
+    <section class="way">
+      <div><h3>Android</h3><p>Am einfachsten: Web-App in Chrome öffnen, im Menü „Zum Startbildschirm hinzufügen“ wählen. Dabei kommt keine Warnung.</p><p>Die APK kommt nicht aus dem Play Store. Android fragt deshalb einmal nach „unbekannten Quellen“.</p></div>
+      <a class="get" href="download/Blockademy-Android.apk" download>APK laden, 2,7 MB</a>
+    </section>
+    <section class="way">
+      <div><h3>Windows</h3><p>Programm für Windows 10 und 11. Es ist nicht signiert, Windows kann beim ersten Start warnen. Dann „Weitere Informationen“ und „Trotzdem ausführen“ wählen.</p></div>
+      <a class="get" href="download/Blockademy-Windows.exe" download>EXE laden, 3,2 MB</a>
+    </section>
+  </div>
+  <p style="color:var(--soft);margin:22px 0 0">Alle Fassungen holen sich neue Versionen selbst. Spielstände bleiben auf deinem Gerät.</p>
+</main>
+<footer>Erstellt von Jannis. Für Spieler ab 12.</footer>
+</body>
+</html>
