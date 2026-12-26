@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blockademy: Bau deine eigene Schule</title>
-<meta name="description" content="Schulsimulation für Handy, Tablet und PC. Kostenlos, ohne Werbung, auch ohne Netz.">
+<meta name="description" content="Schulsimulation für Handy, Tablet und PC. Räume bauen, Klassen verteilen, Pokale holen. Kostenlos und ohne Werbung.">
 <meta property="og:title" content="Blockademy: Bau deine eigene Schule">
 <meta property="og:description" content="Kostenlos, ohne Werbung, auch ohne Netz.">
 <meta property="og:image" content="https://rosinho1984.github.io/Blockademy/teilen.jpg">
+<link rel="manifest" href="app.webmanifest">
+<meta name="theme-color" content="#1b2333">
+<link rel="apple-touch-icon" href="spiel/icon-192.png">
 <link rel="icon" href="spiel/icon-192.png">
 <style>
 @font-face { font-family: Lexend; src: url(lexend.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 :root { --slate: #1b2333; --ink: #1f2a3d; --soft: #55627a; --blue: #2f6fc9; --green: #1f7a52; --paper: #fbfaf6; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #8cbf5f; color: var(--ink); font: 400 17px/1.5 Lexend, system-ui, sans-serif; }
+body { margin: 0; overflow-x: clip; background: #8cbf5f; color: var(--ink); font: 400 17px/1.5 Lexend, system-ui, sans-serif; }
 a { color: inherit; }
 .hero { position: relative; min-height: 78svh; background: #8cbf5f url(schule.webp) 58% 40% / cover; display: flex; align-items: flex-end; }
 .intro { width: 100%; background: var(--slate); color: #fff; padding: 26px max(20px, calc((100vw - 1040px) / 2)) 28px; display: grid; gap: 18px 40px; }
@@ -30,34 +33,87 @@ h2 { margin: 0 0 18px; font-size: 28px; line-height: 1.2; }
 .get.green { background: var(--green); }
 footer { background: var(--slate); color: #c3cde0; padding: 22px max(20px, calc((100vw - 1040px) / 2)) calc(26px + env(safe-area-inset-bottom)); font-size: 14px; }
 @media (min-width: 760px) { .intro { grid-template-columns: 1fr auto; align-items: center; } .way { grid-template-columns: 1fr auto; align-items: center; } .get { justify-self: end; min-width: 220px; justify-content: center; } }
+button.play, button.get { border: 0; font-family: inherit; cursor: pointer; } [hidden] { display: none !important; }
+.act { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; } .act a:not(.play) { color: #fff; text-underline-offset: 4px; padding: 12px 0; }
+.shows { padding-top: 8px; } .show { display: grid; gap: 18px 48px; padding: 34px 0; align-items: center; }
+.show img { display: block; width: 100%; height: auto; border-radius: 10px; } .show h2 { margin-bottom: 8px; } .show p { margin: 0; color: var(--soft); max-width: 46ch; } .show p + p { margin-top: 10px; }
+.screens { background: #dfe9d3; margin: 26px calc(50% - 50vw); padding: 44px max(20px, calc((100vw - 1040px) / 2)); }
+.screens ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 34px; } .screens li { display: grid; align-content: start; gap: 14px; justify-items: center; }
+.screens img { display: block; width: min(100%, 290px); height: auto; border-radius: 18px; border: 6px solid var(--slate); } .screens p { margin: 0; max-width: 34ch; text-align: center; } .screens b { display: block; font-size: 19px; }
+#holen { padding-top: 40px; scroll-margin-top: 0; } .way .mine { display: inline-block; margin: 0 0 6px; color: var(--green); font-weight: 700; } .way ol li { padding: 2px 0; }
+.ask { margin-top: 48px; } .ask details { border-bottom: 1px solid #d9d6cb; } .ask summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 18px; cursor: pointer; list-style: none; } .ask summary::-webkit-details-marker { display: none; } .ask summary::after { content: '+'; font-size: 26px; font-weight: 400; color: var(--blue); } .ask [open] summary::after { content: '–'; } .ask details p { margin: 0 0 18px; color: var(--soft); max-width: 62ch; } .ask summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.end { display: flex; justify-content: center; padding: 44px 0 0; }
+@media (max-width: 759px) { .hero { background-image: url(schule-hoch.webp); background-position: 45% 0; } .act .play { width: 100%; } }
+@media (min-width: 760px) { .hero { min-height: min(86svh, 780px); } .show { grid-template-columns: 1.35fr 1fr; } .show:nth-child(even) img { order: 2; } .show:nth-child(even) { grid-template-columns: 1fr 1.35fr; } .screens ul { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="intro">
     <div><h1>Blockademy</h1><p>Bau deine eigene Schule. Kostenlos, ohne Werbung, auch ohne Netz.</p></div>
-    <a class="play" href="spiel/">Jetzt spielen</a>
+    <div class="act"><a class="play" href="spiel/">Jetzt spielen</a><a href="#holen">Auf dein Gerät holen</a></div>
   </div>
 </header>
 <main>
-  <h2>Auf dein Gerät holen</h2>
+  <div class="shows">
+    <section class="show"><img src="klassen.webp" width="1200" height="756" alt="Klassenzimmer, Bücherei und Computerraum voller Schüler">
+      <div><h2>Du bist die Schulleitung</h2><p>Setze Raum für Raum auf dein Gelände: Klassenzimmer, Mensa, Bücherei, Kunstraum, Naturwissenschaften und mehr. Stelle Lehrer ein und schau zu, wie der Schultag losgeht.</p><p>Zufriedene Schüler und gute Noten bringen Schul-Coins. Damit baust du weiter.</p></div></section>
+    <section class="show"><img src="sport.webp" width="1200" height="756" loading="lazy" alt="Sportunterricht in der großen Sporthalle">
+      <div><h2>Hol den Pokal</h2><p>Bau Sporthalle, Fußballfeld mit Tribüne oder Schwimmbad. Deine Teams treten bei Turnieren an, und die Pokale landen in deiner Schule.</p></div></section>
+    <section class="show"><img src="abend.webp" width="1200" height="756" loading="lazy" alt="Die Schule am Abend, alle Fenster leuchten">
+      <div><h2>Bis die Lichter angehen</h2><p>Morgens kommt der Schulbus, abends leuchten die Fenster. Auch das Wetter spielt mit.</p><p>Läuft deine erste Schule, gründest du die nächste. Acht Länder stehen zur Wahl, jedes mit seinen eigenen Schulformen.</p></div></section>
+  </div>
+  <section class="screens" aria-label="Bilder vom Handy">
+    <ul>
+      <li><img src="build.webp" width="585" height="1200" loading="lazy" alt="Baumenü mit Sporträumen und Geräten"><p><b>Bauen</b>Räume, Geräte, Pflanzen: antippen und hinstellen.</p></li>
+      <li><img src="year.webp" width="585" height="1200" loading="lazy" alt="Auswahl der Klassenstufe für ein Klassenzimmer"><p><b>Klassen verteilen</b>Du sagst, welche Stufe einzieht.</p></li>
+      <li><img src="event.webp" width="585" height="1200" loading="lazy" alt="Ereignis: Preis für die saubersten Schultoiletten"><p><b>Entscheiden</b>Preise, Pannen und Überraschungen. Du hast die Wahl.</p></li>
+    </ul>
+  </section>
+  <h2 id="holen">Auf dein Gerät holen</h2>
   <div class="ways">
-    <section class="way">
-      <div><h3>iPhone und iPad</h3><p>Läuft als Web-App in Safari, ohne App Store.</p>
-        <ol><li>Web-App in Safari öffnen</li><li>Auf „Teilen“ tippen</li><li>„Zum Home-Bildschirm“ wählen</li></ol></div>
-      <a class="get green" href="spiel/">Web-App öffnen</a>
+    <section class="way" data-os="android">
+      <div><p class="mine" hidden>Passt zu deinem Gerät</p><h3>Android</h3><p>Als Web-App in Chrome: ohne Store, ohne Warnung.</p>
+        <ol class="steps"><li>Spiel in Chrome öffnen</li><li>Oben rechts auf die drei Punkte tippen</li><li>„Zum Startbildschirm hinzufügen“ wählen</li></ol>
+        <p>Lieber als Datei? <a href="download/Blockademy-Android.apk" download>APK laden (2,8 MB)</a>. Dabei fragt Android einmal nach „unbekannten Quellen“, weil sie nicht aus dem Play Store kommt.</p></div>
+      <a class="get green" href="spiel/">Spiel öffnen</a><button class="get green" data-install hidden>Installieren</button>
     </section>
-    <section class="way">
-      <div><h3>Android</h3><p>Am einfachsten: Web-App in Chrome öffnen, im Menü „Zum Startbildschirm hinzufügen“ wählen. Dabei kommt keine Warnung.</p><p>Die APK kommt nicht aus dem Play Store. Android fragt deshalb einmal nach „unbekannten Quellen“.</p></div>
-      <a class="get" href="download/Blockademy-Android.apk" download>APK laden, 2,7 MB</a>
+    <section class="way" data-os="ios">
+      <div><p class="mine" hidden>Passt zu deinem Gerät</p><h3>iPhone und iPad</h3><p>Als Web-App in Safari: ohne App Store, ohne Warnung.</p>
+        <ol><li>Spiel in Safari öffnen</li><li>Auf „Teilen“ tippen</li><li>„Zum Home-Bildschirm“ wählen</li></ol></div>
+      <a class="get green" href="spiel/">Spiel öffnen</a>
     </section>
-    <section class="way">
-      <div><h3>Windows</h3><p>Programm für Windows 10 und 11. Es ist nicht signiert, Windows kann beim ersten Start warnen. Dann „Weitere Informationen“ und „Trotzdem ausführen“ wählen.</p></div>
-      <a class="get" href="download/Blockademy-Windows.exe" download>EXE laden, 3,2 MB</a>
+    <section class="way" data-os="windows">
+      <div><p class="mine" hidden>Passt zu deinem Gerät</p><h3>Windows</h3><p>In Chrome oder Edge: Spiel öffnen und rechts in der Adresszeile auf das Installieren-Zeichen klicken. Dabei kommt keine Warnung.</p>
+        <p>Lieber als Programm? <a href="download/Blockademy-Windows.exe" download>EXE laden (3,3 MB)</a>. Sie ist nicht signiert, deshalb kann Windows 10 oder 11 beim ersten Start warnen. Dann „Weitere Informationen“ und „Trotzdem ausführen“ wählen.</p></div>
+      <a class="get green" href="spiel/">Spiel öffnen</a><button class="get green" data-install hidden>Installieren</button>
     </section>
   </div>
-  <p style="color:var(--soft);margin:22px 0 0">Alle Fassungen holen sich neue Versionen selbst. Spielstände bleiben auf deinem Gerät.</p>
+  <section class="ask">
+    <h2>Fragen</h2>
+    <details><summary>Kostet das etwas?</summary><p>Nein. Es gibt keine Werbung und nichts zu kaufen. Euro und Schul-Coins im Spiel sind reines Spielgeld.</p></details>
+    <details><summary>Brauche ich Internet?</summary><p>Nur beim ersten Öffnen und für neue Versionen. Danach läuft das Spiel auch ohne Netz.</p></details>
+    <details><summary>Wo liegt mein Spielstand?</summary><p>Nur auf deinem Gerät. Du brauchst kein Konto. Löschst du die App oder die Browserdaten, ist der Spielstand weg.</p></details>
+    <details><summary>Wie kommen neue Versionen?</summary><p>Von allein. Das Spiel meldet sich, sobald eine neue Version da ist.</p></details>
+  </section>
+  <div class="end"><a class="play" href="spiel/">Jetzt spielen</a></div>
 </main>
 <footer>Erstellt von Jannis. Für Spieler ab 12.</footer>
+<script>
+// Eigenes Gerät nach oben, dazu der Installieren-Knopf, wo der Browser ihn erlaubt.
+const agent = navigator.userAgent;
+const os = /android/i.test(agent) ? 'android' : /iphone|ipad|ipod/i.test(agent) || (/mac/i.test(agent) && navigator.maxTouchPoints > 1) ? 'ios' : /windows/i.test(agent) ? 'windows' : '';
+const own = document.querySelector(`[data-os="${os}"]`);
+if (own) { own.parentElement.prepend(own); own.querySelector('.mine').hidden = false; }
+let offer = null;
+const buttons = own ? own.querySelectorAll('[data-install]') : [];
+const show = (on) => {
+  for (const button of buttons) { button.hidden = !on; button.previousElementSibling.hidden = on; }
+  const steps = own?.querySelector('.steps'); if (steps) steps.hidden = on;
+};
+addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); offer = event; show(true); });
+addEventListener('appinstalled', () => { offer = null; show(false); });
+for (const button of buttons) button.addEventListener('click', async () => { if (!offer) return; offer.prompt(); await offer.userChoice; offer = null; show(false); });
+</script>
 </body>
 </html>
