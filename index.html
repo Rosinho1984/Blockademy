@@ -20,7 +20,7 @@
 body { margin: 0; overflow-x: clip; background: var(--slate); color: var(--ink); font: 400 17px/1.45 Lexend, system-ui, sans-serif; }
 [hidden] { display: none !important; }
 h1, h2, p, ol { margin: 0; }
-a:focus-visible, button:focus-visible, summary:focus-visible, .strip:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, .strip:focus-visible, .rooms:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
 
 .view { height: 40svh; min-height: 230px; background: #57b85a url(schule.webp) 50% 40% / cover; }
 .intro { background: var(--slate); color: #fff; padding: 0 var(--side) 26px; display: grid; gap: 18px 48px; }
@@ -33,10 +33,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .strip:focus-visib
 .get a:first-child { grid-column: 1 / -1; min-height: 70px; background: var(--sun); color: var(--slate); }
 .get a:hover { filter: brightness(1.08); }
 .get b { font-size: 17px; font-weight: 700; } .get a:first-child b { font-size: 21px; } .get span { font-size: 14px; }
-.tabs { display: grid; grid-template-columns: repeat(4, auto); background: var(--slate); padding: 0 max(8px, calc((100vw - 1080px) / 2)); }
-.tabs button { min-height: 54px; padding: 0 6px; border: 0; border-radius: 14px 14px 0 0; background: none; color: #d5e4f2; font: 600 16px Lexend, system-ui, sans-serif; cursor: pointer; } .tabs button:hover { color: #fff; } .tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { background: var(--paper); color: var(--ink); }
+.tabs { display: grid; grid-template-columns: repeat(5, auto); background: var(--slate); padding: 0 max(8px, calc((100vw - 1080px) / 2)); }
+.tabs button { min-height: 54px; padding: 0 4px; border: 0; border-radius: 14px 14px 0 0; background: none; color: #d5e4f2; font: 600 15px Lexend, system-ui, sans-serif; cursor: pointer; } .tabs button:hover { color: #fff; } .tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { background: var(--paper); color: var(--ink); }
 .panel { background: var(--paper); padding: 24px var(--side) 28px; }
 .film { display: grid; gap: 20px 56px; align-items: center; } .film video { display: block; height: clamp(360px, 62svh, 560px); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 16px; background: var(--slate); } .film ul { margin: 12px 0 0; padding-left: 20px; color: var(--soft); } .film li { padding: 3px 0; } .film li::marker { color: #f29a1f; }
+.goal { margin-top: 8px; max-width: 65ch; font-size: 18px; } .about { margin-top: 10px; } .about summary { font-size: 18px; } .about p, .about li { color: var(--soft); } .about ul { margin: 0 0 14px; padding-left: 20px; } .about li { padding: 2px 0; } .about li::marker { color: #f29a1f; }
+.roomhead { margin: 18px 0 10px; font-size: 18px; } .rooms { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: 148px; gap: 14px 16px; margin: 0 calc(-1 * var(--side)); padding: 0 var(--side) 4px; list-style: none; overflow-x: auto; scrollbar-width: none; } .rooms::-webkit-scrollbar { display: none; } .rooms li { font-size: 15px; font-weight: 600; text-align: center; } .rooms img { display: block; width: 100%; height: 112px; margin-bottom: 6px; object-fit: contain; object-position: 50% 100%; }
 .how { display: grid; gap: 18px 40px; margin-top: 14px; } .how h3 { margin: 0 0 4px; font-size: 18px; } .how ol { padding-left: 22px; color: var(--soft); } .how li { padding: 2px 0; }
 
 .bar { display: flex; align-items: center; justify-content: space-between; padding: 0 0 14px; } h2 { font-size: 25px; line-height: 1.2; }
@@ -47,12 +49,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .strip:focus-visib
 .strip b { display: block; margin-top: 10px; font-size: 18px; } .strip p { color: var(--soft); font-size: 16px; }
 .scene { --wide: .8; } .phone { --wide: .4875; }
 
- .questions details { border-bottom: 1px solid #e3dccb; }
+.questions details { border-bottom: 1px solid #e3dccb; }
 .questions summary { min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; cursor: pointer; list-style: none; } .questions summary::-webkit-details-marker { display: none; } .questions summary::after { content: '+'; font-size: 24px; font-weight: 400; color: var(--blue); } .questions [open] summary::after { content: '–'; } .questions details p { margin: 0 0 16px; color: var(--soft); max-width: 65ch; }
 footer { color: #c3d4e6; padding: 18px var(--side) calc(20px + env(safe-area-inset-bottom)); font-size: 14px; }
 
 @media (max-width: 759px) { .view { background-image: url(schule-hoch.webp); background-position: 50% 25%; } .bar div { display: none; } }
-@media (min-width: 760px) { .view { height: 44svh; } .intro { grid-template-columns: 1fr 420px; } .intro h1 img { margin-top: -120px; } .get { padding-top: 26px; } .scene { --wide: 1.25; } .tabs { justify-content: start; gap: 6px; } .tabs button { padding: 0 24px; font-size: 17px; } .film { grid-template-columns: auto 1fr; } .film video { margin: 0; } .how { grid-template-columns: repeat(3, 1fr); } .questions { columns: 2; column-gap: 48px; } .questions details { break-inside: avoid; } }
+@media (min-width: 760px) { .view { height: 44svh; } .intro { grid-template-columns: 1fr 420px; } .intro h1 img { margin-top: -120px; } .get { padding-top: 26px; } .scene { --wide: 1.25; } .tabs { justify-content: start; gap: 6px; } .tabs button { padding: 0 24px; font-size: 17px; } .film { grid-template-columns: auto 1fr; } .film video { margin: 0; } .rooms { grid-auto-flow: row; grid-template: none / repeat(7, 1fr); gap: 20px 18px; } .how { grid-template-columns: repeat(3, 1fr); } .questions { columns: 2; column-gap: 48px; } .about { columns: 3; column-gap: 40px; } .questions details { break-inside: avoid; } }
 @media (prefers-reduced-motion: no-preference) { .strip { scroll-behavior: smooth; } }
 </style>
 </head>
@@ -72,6 +74,7 @@ footer { color: #c3d4e6; padding: 18px var(--side) calc(20px + env(safe-area-ins
 <main>
 <div class="tabs" role="tablist" aria-label="Mehr zum Spiel" hidden>
   <button type="button" role="tab" id="t-video" aria-controls="video">Video</button>
+  <button type="button" role="tab" id="t-spiel" aria-controls="spiel">Spiel</button>
   <button type="button" role="tab" id="t-bilder" aria-controls="bilder">Bilder</button>
   <button type="button" role="tab" id="t-hilfe" aria-controls="hilfe">Installieren</button>
   <button type="button" role="tab" id="t-fragen" aria-controls="fragen">Fragen</button>
@@ -80,6 +83,48 @@ footer { color: #c3d4e6; padding: 18px var(--side) calc(20px + env(safe-area-ins
   <video src="video.mp4" poster="video.webp" controls playsinline preload="none"></video>
   <div><h2>25 Sekunden School Paradise</h2>
     <ul><li>Bau deine Schule Raum für Raum</li><li>Geh ganz nah ran, jeder Raum in 3D</li><li>Feiert elf Feste im Schuljahr</li><li>Hol Pokale mit deinen Teams</li><li>Gründe Schulen in acht Ländern</li></ul></div>
+</section>
+<section class="panel" id="spiel" aria-labelledby="t-spiel">
+  <h2>Darum geht es</h2>
+  <p class="goal">Du leitest eine Schule. Bau sie aus, halte Schüler froh und Noten gut. Dann kommen neue Schüler, neue Räume und bis zu fünf Sterne.</p>
+  <h3 class="roomhead">Diese Räume gibt es</h3>
+  <ul class="rooms" tabindex="0" aria-label="Räume im Spiel">
+    <li><img src="raum/classroom.webp" width="400" height="268" loading="lazy" alt="">Klassenzimmer</li>
+    <li><img src="raum/yard.webp" width="393" height="300" loading="lazy" alt="">Schulhof</li>
+    <li><img src="raum/canteen.webp" width="400" height="268" loading="lazy" alt="">Mensa</li>
+    <li><img src="raum/kiosk.webp" width="398" height="300" loading="lazy" alt="">Kiosk</li>
+    <li><img src="raum/pool.webp" width="400" height="217" loading="lazy" alt="">Schwimmbad</li>
+    <li><img src="raum/gym.webp" width="400" height="217" loading="lazy" alt="">Sporthalle</li>
+    <li><img src="raum/football.webp" width="400" height="175" loading="lazy" alt="">Fußballfeld</li>
+    <li><img src="raum/playground.webp" width="400" height="245" loading="lazy" alt="">Spielplatz</li>
+    <li><img src="raum/library.webp" width="400" height="268" loading="lazy" alt="">Bücherei</li>
+    <li><img src="raum/computer.webp" width="400" height="268" loading="lazy" alt="">Computerraum</li>
+    <li><img src="raum/art.webp" width="400" height="268" loading="lazy" alt="">Kunstraum</li>
+    <li><img src="raum/music.webp" width="364" height="300" loading="lazy" alt="">Musikraum</li>
+    <li><img src="raum/physics.webp" width="400" height="268" loading="lazy" alt="">Physikraum</li>
+    <li><img src="raum/lab.webp" width="400" height="268" loading="lazy" alt="">Naturwissenschaft</li>
+    <li><img src="raum/workshop.webp" width="400" height="268" loading="lazy" alt="">Werkstatt</li>
+    <li><img src="raum/craft.webp" width="364" height="300" loading="lazy" alt="">Bastelraum</li>
+    <li><img src="raum/course.webp" width="400" height="268" loading="lazy" alt="">Kursraum</li>
+    <li><img src="raum/lecture.webp" width="400" height="252" loading="lazy" alt="">Hörsaal</li>
+    <li><img src="raum/principal.webp" width="364" height="300" loading="lazy" alt="">Direktorzimmer</li>
+    <li><img src="raum/staffroom.webp" width="400" height="268" loading="lazy" alt="">Lehrerzimmer</li>
+    <li><img src="raum/medroom.webp" width="364" height="300" loading="lazy" alt="">Sanitätsraum</li>
+    <li><img src="raum/toilet.webp" width="364" height="300" loading="lazy" alt="">Toilette</li>
+    <li><img src="raum/dorm.webp" width="400" height="268" loading="lazy" alt="">Wohnheim</li>
+    <li><img src="raum/aula.webp" width="400" height="217" loading="lazy" alt="">Aula</li>
+    <li><img src="raum/cafe.webp" width="400" height="252" loading="lazy" alt="">Café</li>
+    <li><img src="raum/bikeshop.webp" width="400" height="252" loading="lazy" alt="">Fahrradwerkstatt</li>
+    <li><img src="raum/farmshop.webp" width="400" height="242" loading="lazy" alt="">Hofladen</li>
+  </ul>
+  <div class="about questions">
+    <details><summary>Mehrere Schulen</summary>
+      <p>Ab zwei Sternen gründest du die nächste, bis zu sechs gleichzeitig. Du hast die Wahl aus acht Ländern und 48 Schulformen, von der Grundschule bis zur Universität. Coins und Geld teilen sich alle Schulen.</p></details>
+    <details><summary>Das kannst du ausbauen</summary>
+      <ul><li>Klassenzimmer: vom Overhead-Projektor bis komplett digital</li><li>Wasserrutsche, Kletterwand, Salatbar, 3D-Drucker und mehr</li><li>Anbau, Obergeschoss und neue Grundstücke</li><li>50 Dinge zum Aufstellen, vom Tischkicker bis zur Sternwarte</li></ul></details>
+    <details><summary>Das ist los</summary>
+      <ul><li>Lehrkräfte einstellen, AGs gründen, auf Klassenfahrt gehen</li><li>Speiseplan und Preise selbst bestimmen</li><li>Fußballturniere, Wettbewerbe und elf Feste</li><li>Überraschungen, zum Beispiel eine Ziege auf dem Schulhof</li><li>Freiwillig online: Freunde besuchen und Schulen vergleichen</li></ul></details>
+  </div>
 </section>
 <section class="panel" id="bilder" aria-labelledby="t-bilder">
   <div class="bar"><h2>Bilder aus dem Spiel</h2><div><button type="button" data-go="-1" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-go="1" aria-label="Weiter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -150,6 +195,8 @@ tabs.forEach((tab, i) => {
 });
 // Wer eine Datei lädt, sieht gleich, wie es weitergeht.
 for (const link of get.querySelectorAll('[download]')) link.addEventListener('click', () => open(document.getElementById('t-hilfe')));
+// Am PC ist Platz: alles aufklappen.
+if (matchMedia('(min-width: 760px)').matches) for (const part of document.querySelectorAll('.about details')) part.open = true;
 // Pfeile zum Blättern, wo man nicht wischen kann.
 const strip = document.querySelector('.strip');
 const arrows = [...document.querySelectorAll('[data-go]')];
