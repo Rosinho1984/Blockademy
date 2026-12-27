@@ -33,6 +33,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .strip:focus-visib
 .get a:first-child { grid-column: 1 / -1; min-height: 70px; background: var(--sun); color: var(--slate); }
 .get a:hover { filter: brightness(1.08); }
 .get b { font-size: 17px; font-weight: 700; } .get a:first-child b { font-size: 21px; } .get span { font-size: 14px; }
+.news { background: var(--sun); color: var(--slate); padding: 20px var(--side) 12px; } .news .must { margin-top: 6px; max-width: 65ch; } .news ul { display: grid; gap: 4px 40px; margin: 12px 0 0; padding-left: 20px; } .news summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; cursor: pointer; list-style: none; } .news summary::-webkit-details-marker { display: none; } .news summary::after { content: '+'; margin-left: 10px; font-size: 24px; font-weight: 400; } .news [open] summary::after { content: '–'; } .news details ul { margin-top: 0; } main { background: var(--slate); }
 .tabs { display: grid; grid-template-columns: repeat(5, auto); background: var(--slate); padding: 0 max(8px, calc((100vw - 1080px) / 2)); }
 .tabs button { min-height: 54px; padding: 0 4px; border: 0; border-radius: 14px 14px 0 0; background: none; color: #d5e4f2; font: 600 15px Lexend, system-ui, sans-serif; cursor: pointer; } .tabs button:hover { color: #fff; } .tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { background: var(--paper); color: var(--ink); }
 .panel { background: var(--paper); padding: 24px var(--side) 28px; }
@@ -54,7 +55,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .strip:focus-visib
 footer { color: #c3d4e6; padding: 18px var(--side) calc(20px + env(safe-area-inset-bottom)); font-size: 14px; }
 
 @media (max-width: 759px) { .view { background-image: url(schule-hoch.webp); background-position: 50% 25%; } .bar div { display: none; } }
-@media (min-width: 760px) { .view { height: 44svh; } .intro { grid-template-columns: 1fr 420px; } .intro h1 img { margin-top: -120px; } .get { padding-top: 26px; } .scene { --wide: 1.25; } .tabs { justify-content: start; gap: 6px; } .tabs button { padding: 0 24px; font-size: 17px; } .film { grid-template-columns: auto 1fr; } .film video { margin: 0; } .rooms { grid-auto-flow: row; grid-template: none / repeat(7, 1fr); gap: 20px 18px; } .how { grid-template-columns: repeat(3, 1fr); } .questions { columns: 2; column-gap: 48px; } .about { columns: 3; column-gap: 40px; } .questions details { break-inside: avoid; } }
+@media (min-width: 760px) { .news ul { grid-template-columns: 1fr 1fr; } .news + .tabs { padding-top: 14px; } .view { height: 44svh; } .intro { grid-template-columns: 1fr 420px; } .intro h1 img { margin-top: -120px; } .get { padding-top: 26px; } .scene { --wide: 1.25; } .tabs { justify-content: start; gap: 6px; } .tabs button { padding: 0 24px; font-size: 17px; } .film { grid-template-columns: auto 1fr; } .film video { margin: 0; } .rooms { grid-auto-flow: row; grid-template: none / repeat(7, 1fr); gap: 20px 18px; } .how { grid-template-columns: repeat(3, 1fr); } .questions { columns: 2; column-gap: 48px; } .about { columns: 3; column-gap: 40px; } .questions details { break-inside: avoid; } }
 @media (prefers-reduced-motion: no-preference) { .strip { scroll-behavior: smooth; } }
 </style>
 </head>
@@ -72,6 +73,17 @@ footer { color: #c3d4e6; padding: 18px var(--side) calc(20px + env(safe-area-ins
   </div>
 </header>
 <main>
+<section class="news" aria-labelledby="news">
+  <h2 id="news">Großes Update 1.0</h2>
+  <p class="must"><b>Für das volle Update: neues Spiel starten.</b> Dein alter Spielstand läuft weiter, behält aber seine Schulform. Vorher im Menü speichern.</p>
+  <details><summary>Das ist neu</summary><ul>
+    <li><b>Schulweg:</b> Grundschule, dann weiterführende Schule, dann Uni</li>
+    <li><b>Vier Missionen</b> nach dem fünften Stern, jede spielt sich anders</li>
+    <li><b>Ansehen:</b> in sieben Stufen von Unbekannt bis Legendär</li>
+    <li><b>Deine Schüler</b> ziehen mit um und kommen vielleicht als Lehrkraft zurück</li>
+    <li><b>Schulregeln:</b> Handys, Streit und Mobbing, du entscheidest</li>
+  </ul></details>
+</section>
 <div class="tabs" role="tablist" aria-label="Mehr zum Spiel" hidden>
   <button type="button" role="tab" id="t-video" aria-controls="video">Video</button>
   <button type="button" role="tab" id="t-spiel" aria-controls="spiel">Spiel</button>
@@ -119,7 +131,7 @@ footer { color: #c3d4e6; padding: 18px var(--side) calc(20px + env(safe-area-ins
   </ul>
   <div class="about questions">
     <details><summary>Mehrere Schulen</summary>
-      <p>Ab zwei Sternen gründest du die nächste, bis zu sechs gleichzeitig. Du hast die Wahl aus acht Ländern und 48 Schulformen, von der Grundschule bis zur Universität. Coins und Geld teilen sich alle Schulen.</p></details>
+      <p>Du startest mit einer Grundschule. Mit drei Sternen kommt die weiterführende Schule dazu, mit vier Sternen dort die Universität. Bis zu sechs Schulen gleichzeitig, in acht Ländern. Coins und Geld teilen sich alle Schulen.</p></details>
     <details><summary>Das kannst du ausbauen</summary>
       <ul><li>Klassenzimmer: vom Overhead-Projektor bis komplett digital</li><li>Wasserrutsche, Kletterwand, Salatbar, 3D-Drucker und mehr</li><li>Anbau, Obergeschoss und neue Grundstücke</li><li>50 Dinge zum Aufstellen, vom Tischkicker bis zur Sternwarte</li></ul></details>
     <details><summary>Das ist los</summary>
@@ -133,6 +145,7 @@ footer { color: #c3d4e6; padding: 18px var(--side) calc(20px + env(safe-area-ins
     <li class="scene"><img src="nah.webp" width="1200" height="756" loading="lazy" alt="Schulhof in 3D mit spielenden Kindern"><b>Geh ganz nah ran</b><p>Jeden Raum in 3D ansehen</p></li>
     <li class="scene"><img src="feste.webp" width="1200" height="756" loading="lazy" alt="Weihnachten in der Schule mit Schnee und Tannenbäumen"><b>Feiert zusammen</b><p>Elf Feste im Schuljahr</p></li>
     <li class="scene"><img src="abend.webp" width="1200" height="756" loading="lazy" alt="Schule am Abend mit leuchtenden Fenstern"><b>Bis die Lichter angehen</b><p>Mit Tag, Nacht und Wetter</p></li>
+    <li class="phone"><img src="mission.webp" width="585" height="1200" loading="lazy" alt="Mission Internat bei Nacht mit Kindern in ihren Betten"><b>Missionen</b><p>Neu: vier Schulen retten</p></li>
     <li class="phone"><img src="build.webp" width="585" height="1200" loading="lazy" alt="Baumenü auf dem Handy"><b>Antippen und bauen</b><p>Räume, Geräte, Pflanzen</p></li>
     <li class="phone"><img src="year.webp" width="585" height="1200" loading="lazy" alt="Auswahl der Klassenstufe"><b>Klassen verteilen</b><p>Du sagst, wer einzieht</p></li>
     <li class="phone"><img src="event.webp" width="585" height="1200" loading="lazy" alt="Ereignis: Ziege auf dem Schulhof"><b>Entscheiden</b><p>Preise, Pannen, Ziegen</p></li>
@@ -154,6 +167,7 @@ footer { color: #c3d4e6; padding: 18px var(--side) calc(20px + env(safe-area-ins
     <details><summary>Brauche ich Internet?</summary><p>Nur zum Herunterladen, bei der Webversion beim ersten Öffnen, und für neue Versionen. Danach läuft das Spiel auch ohne Netz.</p></details>
     <details><summary>Wo liegt mein Spielstand?</summary><p>Nur auf deinem Gerät. Du brauchst kein Konto. Löschst du die App oder die Browserdaten, ist der Spielstand weg.</p></details>
     <details><summary>Was wird online gespeichert?</summary><p>Ohne Anmeldung nichts über dich. Die Webseite zählt nur, wie oft das Spiel geholt wurde. Wer Freunde und Battles nutzen will, legt freiwillig ein Konto an. Dann liegen Benutzername, Freunde, letzte Zeit online, Zahlen zu deiner Schule und, falls angegeben, die E-Mail-Adresse bei Supabase in Frankfurt. Im Spiel löschst du das Konto unter „Mein Konto“. Unter 16 brauchst du das Ja deiner Eltern.</p></details>
+    <details><summary>Muss ich für Version 1.0 neu anfangen?</summary><p>Für das volle Update ja: Nur ein neues Spiel beginnt mit der Grundschule und geht den ganzen Schulweg. Dein alter Spielstand läuft trotzdem weiter, auch mit den Missionen. Speichere ihn vorher im Menü auf einem Speicherplatz.</p></details>
     <details><summary>Wie kommen neue Versionen?</summary><p>Von allein. Das Spiel meldet sich, sobald eine neue Version da ist.</p></details>
   </div>
 </section>
@@ -196,7 +210,7 @@ tabs.forEach((tab, i) => {
 // Wer eine Datei lädt, sieht gleich, wie es weitergeht.
 for (const link of get.querySelectorAll('[download]')) link.addEventListener('click', () => open(document.getElementById('t-hilfe')));
 // Am PC ist Platz: alles aufklappen.
-if (matchMedia('(min-width: 760px)').matches) for (const part of document.querySelectorAll('.about details')) part.open = true;
+if (matchMedia('(min-width: 760px)').matches) for (const part of document.querySelectorAll('.about details, .news details')) part.open = true;
 // Pfeile zum Blättern, wo man nicht wischen kann.
 const strip = document.querySelector('.strip');
 const arrows = [...document.querySelectorAll('[data-go]')];
