@@ -42,7 +42,7 @@ addEventListener('fetch', (e) => {
 
 /** Lädt die neue Fassung mit Balken, legt sie ab und startet sie. */
 function loader(version, hasOld) {
-  return `<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Blockademy</title>
+  return `<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>School Paradise</title>
 <style>body{margin:0;height:100dvh;display:grid;place-content:center;justify-items:center;gap:16px;background:#bfe0f2;color:#1b2233;font:600 17px system-ui,sans-serif;text-align:center}img{width:96px}progress{width:240px;height:14px;accent-color:#2f6fde}a{min-height:48px;display:none;align-items:center;padding:0 22px;border-radius:8px;background:#2f6fde;color:#fff;text-decoration:none}</style>
 <img src="icon-192.png" alt=""><div id="text">Version ${version.replace(/[^\w.-]/g, '')} wird geladen</div><progress id="bar" max="100" value="0"></progress><a id="again" href="./">Nochmal versuchen</a><a id="old" href="./?alt">Alte Version spielen</a>
 <script type="module">
@@ -57,7 +57,7 @@ try {
     if (done) break;
     parts.push(value);
     got += value.length;
-    bar.value = Math.min(97, got / 6367327 * 100);
+    bar.value = Math.min(97, got / 6393093 * 100);
   }
   const page = new Blob(parts, { type: 'text/html; charset=utf-8' });
   // Kommt noch die alte Seite an, wird sie nicht unter der neuen Nummer abgelegt.
