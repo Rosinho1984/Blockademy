@@ -15,111 +15,152 @@
 <link rel="icon" href="spiel/icon-192.png">
 <style>
 @font-face { font-family: Lexend; src: url(lexend.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
-:root { --slate: #17375c; --ink: #17304d; --soft: #4c6078; --blue: #1f73c4; --green: #1f7a52; --paper: #fffaf0; }
+:root { --slate: #17375c; --ink: #17304d; --soft: #4c6078; --blue: #1f73c4; --sun: #ffd23f; --paper: #fffaf0; --side: max(20px, calc((100vw - 1080px) / 2)); }
 * { box-sizing: border-box; }
-body { margin: 0; overflow-x: clip; background: #57b85a; color: var(--ink); font: 400 17px/1.5 Lexend, system-ui, sans-serif; }
-a { color: inherit; }
-.hero { position: relative; min-height: 78svh; background: #57b85a url(schule.webp) 50% 45% / cover; display: flex; align-items: flex-end; }
-.intro { width: 100%; background: var(--slate); color: #fff; padding: 26px max(20px, calc((100vw - 1040px) / 2)) 28px; display: grid; gap: 18px 40px; }
-h1 { margin: 0; } h1 img { display: block; width: clamp(250px, 42vw, 430px); height: auto; margin: -110px 0 0 -14px; }
-.intro p { margin: 8px 0 0; font-size: 19px; color: #d5ddec; }
-.intro .stats { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 16px; } .stats b { color: #ffd23f; }
-a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.play { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 40px; border-radius: 12px; background: #ffd23f; color: #17375c; font-weight: 700; font-size: 21px; text-decoration: none; } .play:hover { background: #ffdf70; }
+body { margin: 0; overflow-x: clip; background: var(--slate); color: var(--ink); font: 400 17px/1.45 Lexend, system-ui, sans-serif; }
 [hidden] { display: none !important; }
-main { background: var(--paper); padding: 44px max(20px, calc((100vw - 1040px) / 2)) 56px; }
-h2 { margin: 0 0 18px; font-size: 28px; line-height: 1.2; }
-.ways { display: grid; border-top: 2px solid var(--ink); }
-.way { display: grid; gap: 12px 32px; padding: 24px 0; border-bottom: 1px solid #d9d6cb; }
-.way h3 { margin: 0; font-size: 21px; } .way p, .way ol { margin: 6px 0 0; color: var(--soft); max-width: 62ch; } .way ol { padding-left: 22px; }
-.get { display: grid; align-content: center; justify-items: center; line-height: 1.3; min-height: 68px; padding: 8px 24px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; } .get:hover { filter: brightness(1.1); } main a:focus-visible { outline-color: var(--ink); }
-.get b { font-size: 20px; } .get span { font-size: 14px; font-weight: 400; }
-.get.green { background: var(--green); }
-footer { background: var(--slate); color: #c3cde0; padding: 22px max(20px, calc((100vw - 1040px) / 2)) calc(26px + env(safe-area-inset-bottom)); font-size: 14px; }
-@media (min-width: 760px) { .intro { grid-template-columns: 1fr auto; align-items: center; } .intro .play { min-width: 280px; } .way { grid-template-columns: 1fr auto; align-items: center; } .get { justify-self: end; min-width: 250px; } }
-.end { display: flex; justify-content: center; padding: 44px 0 0; } @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-.shows { padding-top: 8px; } .show { display: grid; gap: 18px 48px; padding: 34px 0; align-items: center; }
-.show img { display: block; width: 100%; height: auto; border-radius: 10px; } .show h2 { margin-bottom: 8px; } .show p { margin: 0; color: var(--soft); max-width: 46ch; } .show p + p { margin-top: 10px; }
-.screens { background: #cfeef6; margin: 26px calc(50% - 50vw); padding: 44px max(20px, calc((100vw - 1040px) / 2)); }
-.screens ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 34px; } .screens li { display: grid; align-content: start; gap: 14px; justify-items: center; }
-.screens img { display: block; width: min(100%, 290px); height: auto; border-radius: 18px; border: 6px solid var(--slate); } .screens p { margin: 0; max-width: 34ch; text-align: center; } .screens b { display: block; font-size: 19px; }
-#holen { padding-top: 40px; scroll-margin-top: 0; } .way .mine { display: inline-block; margin: 0 0 6px; color: var(--green); font-weight: 700; } .way ol li { padding: 2px 0; }
-.ask { margin-top: 48px; } .ask details { border-bottom: 1px solid #d9d6cb; } .ask summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 18px; cursor: pointer; list-style: none; } .ask summary::-webkit-details-marker { display: none; } .ask summary::after { content: '+'; font-size: 26px; font-weight: 400; color: var(--blue); } .ask [open] summary::after { content: '–'; } .ask details p { margin: 0 0 18px; color: var(--soft); max-width: 62ch; } .ask summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-@media (max-width: 759px) { .intro .play { width: 100%; } .hero { background-image: url(schule-hoch.webp); background-position: 45% 0; } }
-@media (min-width: 760px) { .hero { min-height: min(86svh, 780px); } .show { grid-template-columns: 1.35fr 1fr; } .show:nth-child(even) img { order: 2; } .show:nth-child(even) { grid-template-columns: 1fr 1.35fr; } .screens ul { grid-template-columns: repeat(3, 1fr); } }
-.film { display: grid; gap: 22px 48px; align-items: center; background: var(--slate); color: #fff; margin: 26px calc(50% - 50vw); padding: 40px max(20px, calc((100vw - 1040px) / 2)); } .film video { display: block; width: min(100%, 300px); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 18px; background: #0e2440; } .film p { margin: 0; color: #d5e4f2; max-width: 46ch; } .film h2 { margin-bottom: 8px; }
-@media (min-width: 760px) { .film { grid-template-columns: 1fr 1.35fr; } }
+h1, h2, p, ol { margin: 0; }
+a:focus-visible, button:focus-visible, summary:focus-visible, .strip:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+.view { height: 40svh; min-height: 230px; background: #57b85a url(schule.webp) 50% 40% / cover; }
+.intro { background: var(--slate); color: #fff; padding: 0 var(--side) 26px; display: grid; gap: 18px 48px; }
+.intro h1 img { display: block; width: clamp(230px, 62vw, 400px); height: auto; margin: -92px 0 0 -12px; }
+.intro p { color: #d5e4f2; } .intro .lead { font-size: 18px; margin-top: 6px; }
+.stats { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 4px; font-size: 15px; } .stats b { color: var(--sun); }
+
+.get { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: end; }
+.get a { display: grid; align-content: center; justify-items: center; min-height: 58px; padding: 8px 14px; border-radius: 12px; background: #28517f; color: #fff; text-align: center; text-decoration: none; line-height: 1.25; }
+.get a:first-child { grid-column: 1 / -1; min-height: 70px; background: var(--sun); color: var(--slate); }
+.get a:hover { filter: brightness(1.08); }
+.get b { font-size: 17px; font-weight: 700; } .get a:first-child b { font-size: 21px; } .get span { font-size: 14px; }
+.tabs { display: grid; grid-template-columns: repeat(4, auto); background: var(--slate); padding: 0 max(8px, calc((100vw - 1080px) / 2)); }
+.tabs button { min-height: 54px; padding: 0 6px; border: 0; border-radius: 14px 14px 0 0; background: none; color: #d5e4f2; font: 600 16px Lexend, system-ui, sans-serif; cursor: pointer; } .tabs button:hover { color: #fff; } .tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { background: var(--paper); color: var(--ink); }
+.panel { background: var(--paper); padding: 24px var(--side) 28px; }
+.film { display: grid; gap: 20px 56px; align-items: center; } .film video { display: block; height: clamp(360px, 62svh, 560px); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 16px; background: var(--slate); } .film ul { margin: 12px 0 0; padding-left: 20px; color: var(--soft); } .film li { padding: 3px 0; } .film li::marker { color: #f29a1f; }
+.how { display: grid; gap: 18px 40px; margin-top: 14px; } .how h3 { margin: 0 0 4px; font-size: 18px; } .how ol { padding-left: 22px; color: var(--soft); } .how li { padding: 2px 0; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 0 0 14px; } h2 { font-size: 25px; line-height: 1.2; }
+.bar div { display: flex; gap: 8px; } .bar button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--slate); color: #fff; cursor: pointer; } .bar button:disabled { opacity: .3; cursor: default; } .bar svg { display: block; margin: auto; }
+.strip { --high: clamp(330px, 52svh, 470px); display: flex; gap: 16px; margin: 0 calc(-1 * var(--side)); padding: 0 var(--side); list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--side); scrollbar-width: none; } .strip::-webkit-scrollbar { display: none; }
+.strip li { flex: none; width: calc(var(--high) * var(--wide)); scroll-snap-align: start; }
+.strip img { display: block; width: 100%; height: var(--high); object-fit: cover; border-radius: 16px; background: var(--slate); }
+.strip b { display: block; margin-top: 10px; font-size: 18px; } .strip p { color: var(--soft); font-size: 16px; }
+.scene { --wide: .8; } .phone { --wide: .4875; }
+
+ .questions details { border-bottom: 1px solid #e3dccb; }
+.questions summary { min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; cursor: pointer; list-style: none; } .questions summary::-webkit-details-marker { display: none; } .questions summary::after { content: '+'; font-size: 24px; font-weight: 400; color: var(--blue); } .questions [open] summary::after { content: '–'; } .questions details p { margin: 0 0 16px; color: var(--soft); max-width: 65ch; }
+footer { color: #c3d4e6; padding: 18px var(--side) calc(20px + env(safe-area-inset-bottom)); font-size: 14px; }
+
+@media (max-width: 759px) { .view { background-image: url(schule-hoch.webp); background-position: 50% 25%; } .bar div { display: none; } }
+@media (min-width: 760px) { .view { height: 44svh; } .intro { grid-template-columns: 1fr 420px; } .intro h1 img { margin-top: -120px; } .get { padding-top: 26px; } .scene { --wide: 1.25; } .tabs { justify-content: start; gap: 6px; } .tabs button { padding: 0 24px; font-size: 17px; } .film { grid-template-columns: auto 1fr; } .film video { margin: 0; } .how { grid-template-columns: repeat(3, 1fr); } .questions { columns: 2; column-gap: 48px; } .questions details { break-inside: avoid; } }
+@media (prefers-reduced-motion: no-preference) { .strip { scroll-behavior: smooth; } }
 </style>
 </head>
 <body>
-<header class="hero">
+<header>
+  <div class="view" role="img" aria-label="Schule von oben mit Klassenzimmern, Schwimmbad und Sporthalle"></div>
   <div class="intro">
-    <div><h1><img src="logo.webp" width="860" height="512" alt="School Paradise"></h1><p>Bau deine Traumschule. Testversion für Freunde, ohne Werbung, auch ohne Netz.</p><p id="stats" class="stats" hidden></p></div>
-    <a class="play" href="#holen">Jetzt spielen</a>
+    <div><h1><img src="logo.webp" width="860" height="512" alt="School Paradise"></h1>
+      <p class="lead">Bau deine Traumschule. Testversion für Freunde, ohne Werbung.</p><p id="stats" class="stats" hidden></p></div>
+    <div class="get">
+      <a href="download/School-Paradise-Android.apk" download data-count="apk" data-os="android"><b>Für Android laden</b><span>APK, 3,6 MB</span></a>
+      <a href="download/School-Paradise-Windows.exe" download data-count="exe" data-os="windows"><b>Für Windows laden</b><span>EXE, 4,0 MB</span></a>
+      <a href="spiel/" data-count="web" data-os="ios"><b>Im Browser spielen</b><span>iPhone, iPad, Mac</span></a>
+    </div>
   </div>
 </header>
 <main>
-  <div class="shows">
-    <section class="show"><img src="bauen.webp" width="1200" height="756" alt="Schule von oben: Klassenzimmer, Bücherei, Schwimmbad und Sporthalle">
-      <div><h2>Du bist die Schulleitung</h2><p>Setze Raum für Raum auf dein Gelände: Klassenzimmer, Mensa, Bücherei, Schwimmbad, Sporthalle und mehr. Stelle Lehrer ein und schau zu, wie der Schultag losgeht.</p><p>Zufriedene Schüler und gute Noten bringen Schul-Coins. Damit baust du weiter.</p></div></section>
-    <section class="show"><img src="nah.webp" width="1200" height="756" loading="lazy" alt="Schulhof ganz nah in 3D: Kinder spielen und reden in der Pause">
-      <div><h2>Geh ganz nah ran</h2><p>Tippe einen Raum an und schau in 3D hinein. In der Pause wird getobt, geredet und Tischtennis gespielt.</p><p>Jedes Kind hat einen Namen und eigene Macken.</p></div></section>
-    <section class="show"><img src="feste.webp" width="1200" height="756" loading="lazy" alt="Weihnachten in der Schule: Schnee, Tannenbäume und Geschenke">
-      <div><h2>Feiert zusammen</h2><p>Halloween, Weihnachten, Karneval, Ostern: Elf Feste schmücken deine Schule durchs ganze Schuljahr.</p></div></section>
-    <section class="show"><img src="abend.webp" width="1200" height="756" loading="lazy" alt="Die Schule am Abend, alle Fenster leuchten">
-      <div><h2>Bis die Lichter angehen</h2><p>Morgens kommt der Schulbus, abends leuchten die Fenster. Auch das Wetter spielt mit.</p><p>Läuft deine erste Schule, gründest du die nächste. Acht Länder stehen zur Wahl, jedes mit seinen eigenen Schulformen.</p></div></section>
+<div class="tabs" role="tablist" aria-label="Mehr zum Spiel" hidden>
+  <button type="button" role="tab" id="t-video" aria-controls="video">Video</button>
+  <button type="button" role="tab" id="t-bilder" aria-controls="bilder">Bilder</button>
+  <button type="button" role="tab" id="t-hilfe" aria-controls="hilfe">Installieren</button>
+  <button type="button" role="tab" id="t-fragen" aria-controls="fragen">Fragen</button>
+</div>
+<section class="panel film" id="video" aria-labelledby="t-video">
+  <video src="video.mp4" poster="video.webp" controls playsinline preload="none"></video>
+  <div><h2>25 Sekunden School Paradise</h2>
+    <ul><li>Bau deine Schule Raum für Raum</li><li>Geh ganz nah ran, jeder Raum in 3D</li><li>Feiert elf Feste im Schuljahr</li><li>Hol Pokale mit deinen Teams</li><li>Gründe Schulen in acht Ländern</li></ul></div>
+</section>
+<section class="panel" id="bilder" aria-labelledby="t-bilder">
+  <div class="bar"><h2>Bilder aus dem Spiel</h2><div><button type="button" data-go="-1" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-go="1" aria-label="Weiter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <ul class="strip" tabindex="0" aria-label="Bilder aus dem Spiel">
+    <li class="scene"><img src="bauen.webp" width="1200" height="756" loading="lazy" alt="Schule von oben mit vielen Räumen"><b>Bau deine Schule</b><p>Raum für Raum, wie du willst</p></li>
+    <li class="scene"><img src="nah.webp" width="1200" height="756" loading="lazy" alt="Schulhof in 3D mit spielenden Kindern"><b>Geh ganz nah ran</b><p>Jeden Raum in 3D ansehen</p></li>
+    <li class="scene"><img src="feste.webp" width="1200" height="756" loading="lazy" alt="Weihnachten in der Schule mit Schnee und Tannenbäumen"><b>Feiert zusammen</b><p>Elf Feste im Schuljahr</p></li>
+    <li class="scene"><img src="abend.webp" width="1200" height="756" loading="lazy" alt="Schule am Abend mit leuchtenden Fenstern"><b>Bis die Lichter angehen</b><p>Mit Tag, Nacht und Wetter</p></li>
+    <li class="phone"><img src="build.webp" width="585" height="1200" loading="lazy" alt="Baumenü auf dem Handy"><b>Antippen und bauen</b><p>Räume, Geräte, Pflanzen</p></li>
+    <li class="phone"><img src="year.webp" width="585" height="1200" loading="lazy" alt="Auswahl der Klassenstufe"><b>Klassen verteilen</b><p>Du sagst, wer einzieht</p></li>
+    <li class="phone"><img src="event.webp" width="585" height="1200" loading="lazy" alt="Ereignis: Ziege auf dem Schulhof"><b>Entscheiden</b><p>Preise, Pannen, Ziegen</p></li>
+  </ul>
+</section>
+<section class="panel" id="hilfe" aria-labelledby="t-hilfe">
+  <h2>So installierst du es</h2>
+  <div class="how">
+    <div data-how="android"><h3>Android</h3><ol><li>Oben „Für Android laden“ tippen, Datei öffnen</li><li>„Unbekannte Quellen“ einmal erlauben. Die Frage kommt, weil das Spiel nicht aus dem Play Store stammt.</li><li>„Installieren“ tippen</li></ol></div>
+    <div data-how="windows"><h3>Windows 10 und 11</h3><ol><li>Oben „Für Windows laden“ tippen, Datei öffnen</li><li>Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“. Die Datei ist nicht signiert.</li></ol></div>
+    <div data-how="ios"><h3>iPhone, iPad und Mac</h3><ol><li>In Safari „Im Browser spielen“ tippen</li><li>„Teilen“, dann „Zum Home-Bildschirm“, am Mac „Zum Dock hinzufügen“</li></ol></div>
   </div>
-  <section class="film">
-    <video src="video.mp4" poster="video.webp" controls playsinline preload="none"></video>
-    <div><h2>So sieht das Spiel aus</h2><p>25 Sekunden School Paradise, alles echte Bilder aus dem Spiel. Mit Ton macht es mehr Spaß.</p></div>
-  </section>
-  <section class="screens" aria-label="Bilder vom Handy">
-    <ul>
-      <li><img src="build.webp" width="585" height="1200" loading="lazy" alt="Baumenü mit Sporträumen und Geräten"><p><b>Bauen</b>Räume, Geräte, Pflanzen: antippen und hinstellen.</p></li>
-      <li><img src="year.webp" width="585" height="1200" loading="lazy" alt="Auswahl der Klassenstufe für ein Klassenzimmer"><p><b>Klassen verteilen</b>Du sagst, welche Stufe einzieht.</p></li>
-      <li><img src="event.webp" width="585" height="1200" loading="lazy" alt="Ereignis: Preis für die saubersten Schultoiletten"><p><b>Entscheiden</b>Preise, Pannen und Überraschungen. Du hast die Wahl.</p></li>
-    </ul>
-  </section>
-  <h2 id="holen">Wähle dein Gerät</h2>
-  <div class="ways">
-    <section class="way" data-os="android">
-      <div><p class="mine" hidden>Passt zu deinem Gerät</p><h3>Android</h3>
-        <ol><li>„Download“ tippen, Datei öffnen</li><li>Android fragt nach „unbekannten Quellen“: einmal erlauben</li><li>„Installieren“ tippen</li></ol>
-        <p>Die Frage kommt, weil das Spiel nicht aus dem Play Store stammt.</p></div>
-      <a class="get" href="download/School-Paradise-Android.apk" download data-count="apk"><b>Download</b><span>APK-Datei, 3,6 MB</span></a>
-    </section>
-    <section class="way" data-os="windows">
-      <div><p class="mine" hidden>Passt zu deinem Gerät</p><h3>Windows 10 und 11</h3>
-        <ol><li>„Download“ klicken, Datei öffnen</li><li>Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“</li></ol>
-        <p>Die Warnung kann kommen, weil die Datei nicht signiert ist.</p></div>
-      <a class="get" href="download/School-Paradise-Windows.exe" download data-count="exe"><b>Download</b><span>EXE-Datei, 4,0 MB</span></a>
-    </section>
-    <section class="way" data-os="ios">
-      <div><p class="mine" hidden>Passt zu deinem Gerät</p><h3>iPhone, iPad und Mac</h3><p>Hier gibt es keine Datei. Das Spiel öffnet sich als Webversion.</p>
-        <ol><li>In Safari „Jetzt spielen“ tippen</li><li>Auf „Teilen“ tippen</li><li>„Zum Home-Bildschirm“ wählen, am Mac „Zum Dock hinzufügen“</li></ol></div>
-      <a class="get green" href="spiel/" data-count="web"><b>Jetzt spielen</b><span>Öffnet die Webversion</span></a>
-    </section>
-  </div>
-  <section class="ask">
-    <h2>Fragen</h2>
+</section>
+<section class="panel" id="fragen" aria-labelledby="t-fragen">
+  <h2>Fragen</h2>
+  <div class="questions">
     <details><summary>Kostet das etwas?</summary><p>Nein, diese Testversion ist kostenlos. Es gibt keine Werbung und nichts zu kaufen. Euro und Schul-Coins im Spiel sind reines Spielgeld.</p></details>
     <details><summary>Hieß das Spiel nicht anders?</summary><p>Ja, bis Version 0.27 hieß es Blockademy. Es ist dasselbe Spiel, dein Spielstand bleibt. Auf Android installierst du die neue Datei einfach über die alte.</p></details>
     <details><summary>Brauche ich Internet?</summary><p>Nur zum Herunterladen, bei der Webversion beim ersten Öffnen, und für neue Versionen. Danach läuft das Spiel auch ohne Netz.</p></details>
     <details><summary>Wo liegt mein Spielstand?</summary><p>Nur auf deinem Gerät. Du brauchst kein Konto. Löschst du die App oder die Browserdaten, ist der Spielstand weg.</p></details>
     <details><summary>Was wird online gespeichert?</summary><p>Ohne Anmeldung nichts über dich. Die Webseite zählt nur, wie oft das Spiel geholt wurde. Wer Freunde und Battles nutzen will, legt freiwillig ein Konto an. Dann liegen Benutzername, Freunde, letzte Zeit online, Zahlen zu deiner Schule und, falls angegeben, die E-Mail-Adresse bei Supabase in Frankfurt. Im Spiel löschst du das Konto unter „Mein Konto“. Unter 16 brauchst du das Ja deiner Eltern.</p></details>
     <details><summary>Wie kommen neue Versionen?</summary><p>Von allein. Das Spiel meldet sich, sobald eine neue Version da ist.</p></details>
-  </section>
-  <div class="end"><a class="play" href="#holen">Jetzt spielen</a></div>
+  </div>
+</section>
 </main>
 <footer>School Paradise, Testversion für Freunde. Erstellt von Jannis. Für Spieler ab 12.</footer>
 <script>
-// Kennzeichnet das eigene Gerät.
+// Das eigene Gerät steht oben und bekommt den großen Knopf.
 const agent = navigator.userAgent;
 const os = /android/i.test(agent) ? 'android' : /iphone|ipad|ipod|macintosh/i.test(agent) ? 'ios' : /windows/i.test(agent) ? 'windows' : '';
-for (const own of document.querySelectorAll(`[data-os="${os}"]`)) {
-  const note = own.querySelector('.mine');
-  if (note) note.hidden = false;
+const get = document.querySelector('.get');
+const own = get.querySelector(`[data-os="${os}"]`);
+if (own) {
+  get.prepend(own);
+  document.querySelector('.how').prepend(document.querySelector(`[data-how="${os}"]`));
 }
+// Reiter: Ohne Skript stehen einfach alle Teile untereinander.
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const open = (tab) => {
+  for (const one of tabs) {
+    const on = one === tab;
+    one.setAttribute('aria-selected', String(on));
+    one.tabIndex = on ? 0 : -1;
+    document.getElementById(one.getAttribute('aria-controls')).hidden = !on;
+  }
+  if (tab.id !== 't-video') document.querySelector('video').pause();
+  dispatchEvent(new Event('resize'));
+};
+for (const panel of document.querySelectorAll('.panel')) panel.setAttribute('role', 'tabpanel');
+tabs[0].parentElement.hidden = false;
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => open(tab));
+  tab.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    next.focus();
+    open(next);
+  });
+});
+// Wer eine Datei lädt, sieht gleich, wie es weitergeht.
+for (const link of get.querySelectorAll('[download]')) link.addEventListener('click', () => open(document.getElementById('t-hilfe')));
+// Pfeile zum Blättern, wo man nicht wischen kann.
+const strip = document.querySelector('.strip');
+const arrows = [...document.querySelectorAll('[data-go]')];
+const update = () => {
+  arrows[0].disabled = strip.scrollLeft < 8;
+  arrows[1].disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8;
+};
+for (const arrow of arrows) arrow.addEventListener('click', () => strip.scrollBy({ left: Number(arrow.dataset.go) * strip.clientWidth * 0.7 }));
+strip.addEventListener('scroll', update, { passive: true });
+addEventListener('resize', update);
+open(tabs[0]);
 </script>
 <script type="module" src="stats.js"></script>
 </body>
