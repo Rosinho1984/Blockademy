@@ -57,7 +57,7 @@ try {
     if (done) break;
     parts.push(value);
     got += value.length;
-    bar.value = Math.min(97, got / 6780960 * 100);
+    bar.value = Math.min(97, got / 6781952 * 100);
   }
   const page = new Blob(parts, { type: 'text/html; charset=utf-8' });
   // Kommt noch die alte Seite an, wird sie nicht unter der neuen Nummer abgelegt.
